@@ -1,4 +1,3 @@
-// canonical | aliases ; demonyms
 const TABLE = `
 algeria|;algerian
 angola|;angolan
@@ -264,7 +263,7 @@ const COMMONWEALTH = [
   "vanuatu",
   "zambia",
 ];
-// Mali, Burkina Faso and Niger announced their exit from ECOWAS, so their status is not asserted.
+
 const ECOWAS_UNCERTAIN = ["mali", "burkina faso", "niger"];
 
 const REGIONS = {
@@ -303,7 +302,6 @@ const REGIONS = {
   },
 };
 
-// Groupings we cannot verify. They never produce a hard mismatch.
 const VAGUE = [
   "latin american",
   "latin america",
@@ -372,7 +370,6 @@ const escape = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 const wordRe = (alias) =>
   new RegExp(`(?<![a-z0-9])${escape(alias)}s?(?![a-z0-9])`, "g");
 
-/** Pull every known item out of `text`, longest alias first, removing what it matched. */
 function extract(text, entries, pick) {
   let rest = ` ${text} `;
   const found = [];
@@ -386,7 +383,6 @@ function extract(text, entries, pick) {
   return found;
 }
 
-/** Resolve free text ("Nigerian", "Federal Republic of Nigeria") to a canonical country, or null. */
 export function resolveCountry(value) {
   const text = clean(value);
   if (!text) return null;
@@ -394,7 +390,6 @@ export function resolveCountry(value) {
   return hits[0] ?? null;
 }
 
-/** Parse one restriction entry into { open, countries, regions, understood }. */
 export function parseRestriction(entry) {
   const text = clean(entry);
   if (!text)
@@ -408,8 +403,6 @@ export function parseRestriction(entry) {
     body = body.replace(wordRe(e.alias), " ");
   }
   const countries = extract(body, ALIASES, (e) => e.canonical);
-  // Region words are only read from what is left once countries are removed,
-  // so "South Africa" cannot be mistaken for the whole continent.
   let leftover = body;
   for (const e of ALIASES) {
     leftover = leftover.replace(wordRe(e.alias), " ");
@@ -424,11 +417,6 @@ export function parseRestriction(entry) {
   };
 }
 
-/**
- * Compare an applicant's nationality with a scholarship's restriction list.
- * Returns "match" | "mismatch" | "unknown" | "no_applicant".
- * "mismatch" is only returned when every entry was understood and none fits.
- */
 export function matchNationality(applicantNationality, restrictions) {
   const entries = (Array.isArray(restrictions) ? restrictions : []).filter(
     (r) => clean(r),
@@ -455,7 +443,6 @@ export function matchNationality(applicantNationality, restrictions) {
   return sawUnknown ? "unknown" : "mismatch";
 }
 
-/** Exact comparison of Nigerian states ("Rivers State" equals "Rivers"; "River" does not). */
 export function normalizeState(v) {
   return clean(v)
     .replace(/-/g, " ")

@@ -1,5 +1,3 @@
-// lib/ai/genderRestriction.js
-
 export function parseGenderRestriction(raw) {
   const t = String(raw ?? "")
     .toLowerCase()
@@ -20,6 +18,5 @@ export function parseGenderRestriction(raw) {
   return null;
 }
 
-// For the Mongoose setter: always store "female", "male" or "".
 export const normalizeGenderRestriction = (raw) =>
   parseGenderRestriction(raw) ?? "";

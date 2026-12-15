@@ -1,4 +1,3 @@
-// Constants and helpers for graduates and the study/career goal.
 export const DEGREE_CLASSES = [
   "First Class",
   "Second Class Upper",
@@ -35,7 +34,6 @@ export const WORK_LOCATIONS = [
 export const isGraduated = (academic) =>
   academic?.admissionStatus === "graduated";
 
-// Accepts the saved array or the form's single key ("study" | "career" | "both").
 export function lookingForList(profile) {
   const v = profile?.preferences?.lookingFor;
   if (Array.isArray(v)) return v;
@@ -55,7 +53,6 @@ export function lookingForToKey(list) {
 export const wantsCareer = (profile) =>
   lookingForList(profile).includes("career");
 
-// An empty choice keeps today's behaviour: study.
 export const wantsStudy = (profile) => {
   const list = lookingForList(profile);
   return list.length === 0 || list.includes("study");

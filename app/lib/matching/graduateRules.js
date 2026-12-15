@@ -70,7 +70,6 @@ export function evaluateGraduateRules(s, profile, now = Date.now()) {
     }
   }
 
-  // NYSC (Nigerian applicants only)
   if (s.nyscRequired === true && isNigerian(p.nationality)) {
     const st = a.nyscStatus;
     if (st === "completed" || st === "exempted") {
@@ -103,7 +102,6 @@ export function evaluateGraduateRules(s, profile, now = Date.now()) {
     }
   }
 
-  // How recently they graduated
   const max = Number(s.maxYearsSinceGraduation) || null;
   if (max && graduated) {
     const gradYear = Number(a.graduationYear);

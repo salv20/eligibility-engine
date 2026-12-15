@@ -1,5 +1,3 @@
-// lib/ai/institutionMatch.js
-
 import { NIGERIAN_INSTITUTIONS } from "../../utils/nigerianInstitutions.js";
 
 const ALIAS_TO_CANONICAL = NIGERIAN_INSTITUTIONS.reduce((map, inst) => {

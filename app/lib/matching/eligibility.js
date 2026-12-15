@@ -30,7 +30,6 @@ function ageFrom(dob, now) {
   return years > 0 && years < 100 ? years : null;
 }
 
-// English tests: only IELTS and TOEFL scores compare safely against one number.
 function englishMeetsMinimum(test, score, min) {
   const t = String(test || "").toUpperCase();
   const have = Number(score);
@@ -56,7 +55,6 @@ export function evaluateEligibility(s, profile, now = Date.now()) {
     notes.push(req(text));
   };
 
-  // Gender
   const neededGender = parseGenderRestriction(s.genderRestrictions);
   if (neededGender) {
     const g = norm(p.gender);
@@ -81,7 +79,6 @@ export function evaluateEligibility(s, profile, now = Date.now()) {
     }
   }
 
-  // Institution
   const institutions = list(s.eligibleInstitutions);
   if (institutions.length) {
     if (!a.institution) {
@@ -99,7 +96,6 @@ export function evaluateEligibility(s, profile, now = Date.now()) {
       );
   }
 
-  // State of origin
   const states = list(s.stateOfOriginRestrictions);
   if (states.length) {
     const r = matchState(p.stateOfOrigin, states);
@@ -115,7 +111,6 @@ export function evaluateEligibility(s, profile, now = Date.now()) {
     } else blockers.push(`Only indigenes of ${states.join(", ")} can apply.`);
   }
 
-  // Nationality
   const nationalities = list(s.nationalityRestrictions);
   if (nationalities.length) {
     const r = matchNationality(p.nationality, nationalities);
@@ -145,7 +140,6 @@ export function evaluateEligibility(s, profile, now = Date.now()) {
       );
   }
 
-  // Age
   const minAge = Number(s.minAge) || null;
   const maxAge = Number(s.maxAge) || null;
   if (minAge || maxAge) {
@@ -170,8 +164,6 @@ export function evaluateEligibility(s, profile, now = Date.now()) {
     }
   }
 
-  // Year of study (100L, final year, penultimate...). Only applies to Bachelors
-  // applicants and scholarships that list Bachelors; see matching/studyYear.js.
   const year = evaluateYear(s.yearRules, a, { levelTags: s.levelTags });
   if (year.applied) {
     if (year.status === "ok") {
@@ -180,15 +172,6 @@ export function evaluateEligibility(s, profile, now = Date.now()) {
     } else if (year.status === "blocked") {
       blockers.push(year.message);
     } else if (year.status === "borderline") {
-      // // One year short. Never "eligible": ask the applicant to confirm timing.
-      // needsInfo.push({
-      //   field: "academic.currentYearOfStudy",
-      //   label: "Year of study",
-      //   confirm: true,
-      // });
-      // notes.push(warn(year.message));
-
-      // One year short: lowers the eligibility score but does not block.
       soft.push(STUDY_YEAR.borderlinePenalty);
       notes.push(warn(year.message));
     } else {
@@ -200,7 +183,6 @@ export function evaluateEligibility(s, profile, now = Date.now()) {
     }
   }
 
-  // GPA (everything compared on the 5-point scale)
   const min = scholarshipMinGpa5(s);
   if (min) {
     const mine = applicantGpa5(a.cgpa, a.gpaScale);
@@ -227,7 +209,6 @@ export function evaluateEligibility(s, profile, now = Date.now()) {
     }
   }
 
-  // English test (soft: waivers and retakes are common)
   if (s.requiresEnglishTest === true) {
     const test = norm(l.englishTest);
     if (!test) {
@@ -291,7 +272,6 @@ export function deriveStatus({
   return "likely_eligible";
 }
 
-/** Eligibility dimension score (0-100) derived from the checks. */
 export function eligibilityScore({ blockers, needsInfo, soft }) {
   if (blockers.length) return 15;
   const penalty =

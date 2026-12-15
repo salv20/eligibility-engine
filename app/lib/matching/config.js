@@ -13,7 +13,6 @@ export const STATUS_CAPS = {
 
 export const OUTSIDE_FIELD_CAP = 45;
 
-/** Rule score for each field relationship. */
 export const FIELD_SCORES = {
   match: 100,
   related: 85,
@@ -31,7 +30,6 @@ export const STATUS_LABELS = {
   ineligible: "Not eligible",
 };
 
-// Semantic matching (Phase 5)
 export const SEMANTIC_WEIGHT = 0.3;
 
 export const SEMANTIC_RANGE = { low: 0.55, high: 0.8 };
@@ -42,7 +40,6 @@ export const CANDIDATES = { vector: 150, recent: 100, numCandidates: 500 };
 
 export const AI_SCOPE = "borderline";
 
-// ── Study-year rules (100L, final year, penultimate, ...)
 export const STUDY_YEAR = {
   applicableLevel: "Bachelors",
   minYear: 1,
@@ -82,7 +79,7 @@ export const CRITERIA_FIT = {
     [3.5, 70],
     [3.0, 55],
     [0, 40],
-  ], // CGPA on 5-point scale
+  ],
   needScores: { High: 100, Medium: 70, Low: 25 },
   innovationMinSkills: 3,
   innovationScore: 80,
@@ -98,7 +95,6 @@ export const AI_STORY = { minSignals: 2, minChars: 20 };
 
 export const UNLOCK_HINTS_MAX = 5;
 
-// Graduate programmes and internships
 export const CAREER_TYPES = ["internship", "graduate_programme"];
 export const isCareer = (s) => CAREER_TYPES.includes(s?.opportunityType);
 

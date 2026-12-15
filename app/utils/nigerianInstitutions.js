@@ -1,7 +1,4 @@
-// lib/data/nigerianInstitutions.js
-
 export const NIGERIAN_INSTITUTIONS = [
-  // Federal Universities
   { name: "University of Ibadan", type: "Federal University", aliases: ["ui"] },
   {
     name: "University of Lagos",
@@ -124,7 +121,6 @@ export const NIGERIAN_INSTITUTIONS = [
     aliases: ["noun"],
   },
 
-  // State Universities
   {
     name: "Lagos State University",
     type: "State University",
@@ -222,7 +218,6 @@ export const NIGERIAN_INSTITUTIONS = [
     aliases: ["plasu"],
   },
 
-  // Private Universities
   {
     name: "Covenant University",
     type: "Private University",
@@ -271,7 +266,6 @@ export const NIGERIAN_INSTITUTIONS = [
   },
   { name: "Caleb University", type: "Private University", aliases: ["caleb"] },
 
-  // Federal Polytechnics
   {
     name: "Yaba College of Technology",
     type: "Federal Polytechnic",
@@ -303,7 +297,6 @@ export const NIGERIAN_INSTITUTIONS = [
     aliases: ["auchipoly"],
   },
 
-  // State Polytechnics
   {
     name: "Lagos State Polytechnic",
     type: "State Polytechnic",
@@ -315,7 +308,6 @@ export const NIGERIAN_INSTITUTIONS = [
     aliases: ["riverspoly"],
   },
 
-  // Colleges of Education
   {
     name: "Federal College of Education, Zaria",
     type: "College of Education",
